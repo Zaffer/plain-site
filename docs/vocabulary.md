@@ -183,6 +183,13 @@ Text is free, scales, copies, and survives with styles off.
 ─ │ ┌ ┐ └ ┘ ├ ┤ ┬ ┴ ┼   box-drawing in <pre>
 ```
 
+**Caution: fallback fonts.** A glyph the page's font does not have comes from a fallback font,
+with its own size and line height, and the fallback is different on each system. Phones have
+fewer fonts than desktops. Tested in Chrome on Linux: `⏹ ⏸ ↺ ⤺ ※ ⋮ ⋯` each made a button or a
+line taller (by 3-7px); `■ ● ○ ▲ ▶ ✓ ✗ ⚠ ⬇` did not. Other systems give other results. Use glyphs
+where a small shift does not matter, and check on a phone. In a row of buttons, prefer an emoji
+in its emoji form (`⏹️`, with U+FE0F): every emoji on a system comes from one font, sized to the text.
+
 ## 8. Traps
 
 | Feature | Works? | The cost |

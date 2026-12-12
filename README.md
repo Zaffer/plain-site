@@ -5,9 +5,10 @@ A minimal styleless design for websites. View the examples and museum: [https://
 **Read:** [MANIFESTO.md](MANIFESTO.md) (the principles) ・ this README (why, and the guide) ・
 [docs/vocabulary.md](docs/vocabulary.md) (everything HTML can draw without CSS)
 
-Sister project: [plainpanel](https://github.com/Zaffer/plainpanel), for the interactive
-control panels on research screens. plain-site is for everything else, and goes further: it
-uses no CSS at all.
+Sister project: [plain-panel](https://github.com/Zaffer/plain-panel), plain-site for tools
+that do work: hardware control, experiments, procedures. It adds signals, and permits a few
+lines of functional CSS for screen layout. plain-site is for everything else, and uses no CSS
+at all.
 
 ## Why
 
@@ -103,6 +104,18 @@ The colours themselves are yours to choose.
 Typographic glyphs, box-drawing in `<pre>`, and `<hr>` can do the work of decoration. A glyph
 works best next to a word, not in place of it. An image works best when the image is the
 content. Your own set of glyphs is an easy way to give a site its own character.
+
+**Be careful with glyphs.** A glyph is a character, so it comes from a font. When the page's
+font does not have it, the browser takes it from a fallback font, with a different size,
+weight and line height. Fonts differ from system to system, and phones have fewer fonts than
+desktops. So one glyph can look different on each device, sit off the baseline, or make its
+line or its button taller than the ones beside it (tested: `⏹ ⏸ ↺` make a button 5-7px taller
+in Chrome on Linux; `■ ● ▲ ✓` do not). Use glyphs where a small difference does not matter,
+for example as ornament on a text page, and look at the page on a phone. Where things must
+line up, such as a row of buttons, an emoji is safer: each system draws every emoji from one
+colour font, sized to the text. Write the emoji form, with U+FE0F where a character has two
+forms (`⏹️`, not `⏹`). Glyphs suit a minimal page, where an emoji is too loud.
+[plain-panel](https://github.com/Zaffer/plain-panel), for working tools, uses emoji in its buttons for this reason.
 
 ### 6. Every page is a document
 
