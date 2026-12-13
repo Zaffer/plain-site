@@ -3,6 +3,8 @@
   plain-site home page template.
   Replace example placeholder text.
   Then style it uniquely your own way.
+  The light / dark and style / plain switches need view.js:
+  copy it next to this page and fix the src below.
 -->
 <html lang="en">
 <head>
@@ -11,10 +13,20 @@
 <title>Example Studio</title>
 <meta name="description" content="Example Studio makes small, durable software for weather, tides and field work.">
 <link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark">
+<script src="../view.js"></script>
 </head>
 <body>
 
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td></td><td width="720">
+
+<form id="switches" aria-label="View" hidden><p align="right"><small>
+<label><input type="radio" name="scheme" value="light"> ☀ light</label>
+<label><input type="radio" name="scheme" value="dark"> ☾ dark</label>
+・
+<label><input type="radio" name="view" value="style"> ❡ style</label>
+<label title="No styling at all: the raw page, easy for a person or an agent to read"><input type="radio" name="view" value="plain"> ¶ plain</label>
+</small></p></form>
 
 <center>
 <h1>Example Studio</h1>
@@ -44,7 +56,7 @@ on a plain web page. They run on cheap hardware, work offline, and need no accou
 <h2 id="work"><font color="#b22222">■</font> Work</h2>
 
 <table border="1" cellpadding="6" cellspacing="0" width="100%">
-<tr bgcolor="#eeeeee"><th align="left">Project</th><th align="left">What it is</th></tr>
+<tr bgcolor="gray"><th align="left">Project</th><th align="left">What it is</th></tr>
 
 <tr><td valign="top" nowrap><b>Tide Table</b></td>
 <td>High and low tide times for the next seven days, for every harbour on the coast. One
@@ -91,10 +103,11 @@ else.<br>
 
 <h2 id="this-page"><font color="#b22222">■</font> This page</h2>
 
-<p>This page is HTML and nothing else. No stylesheet, no script, no web fonts, no cookies, no
-tracking. It looks the way your browser draws HTML, because that is all it is. It loads in one
-round trip and will still open in twenty years. View the source
-(<kbd>Ctrl</kbd>+<kbd>U</kbd>): that is the whole site.</p>
+<p>This page is HTML and nothing else. No stylesheet, no web fonts, no cookies, no tracking.
+It looks the way your browser draws HTML, because that is all it is. One small script gives
+you the two switches at the top: light or dark, and style or plain. It loads in one round
+trip and will still open in twenty years. View the source (<kbd>Ctrl</kbd>+<kbd>U</kbd>):
+that is the whole site.</p>
 
 <hr noshade size="1">
 

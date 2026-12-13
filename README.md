@@ -77,7 +77,7 @@ A good order to try things in. Stop when the page works:
    to render them: `bgcolor`, `<font color size>`, `<center>`, `align`, `cellpadding`,
    `hr color`. The ones in the *living* list in [vocabulary.md](docs/vocabulary.md) work. The
    *dead* ones do nothing.
-4. **JavaScript**, for behaviour that HTML cannot express (see 7).
+4. **JavaScript**, for behaviour that HTML cannot express (see 8).
 
 ### 3. One column, source order
 
@@ -122,7 +122,28 @@ forms (`⏹️`, not `⏹`). Glyphs suit a minimal page, where an emoji is too l
 A good page has a title, a date of last update, and a way back to the top. It makes sense
 printed, read aloud, and with images off. A person can read its source and understand it.
 
-### 7. JavaScript when it earns its place
+### 7. Two switches for the reader
+
+We think every site can give the reader two switches, at the top of each page:
+
+- **light / dark.** The reader picks the scheme. On a plain page this is one attribute: the
+  `content` of `<meta name="color-scheme">`.
+- **style / plain.** *Style* is the page as you made it. *Plain* removes all author styling:
+  stylesheets, `<style>`, `style=""`, the presentational attributes, and the tags that exist
+  only for looks (`<font>`, `<center>`, `<marquee>`). What remains is the HTML and the
+  browser's defaults: the raw page.
+
+Plain is for a reader who wants the content and not the design. It is also for agents: an
+agent that reads the page in a browser can select *plain* and see the content with nothing
+in the way. This switch is not only for plain sites. A site with a lot of CSS gains more
+from it, and we hope more sites add one.
+
+[view.js](view.js) does both. Load it in `<head>` and add the form from the top of
+[index.html](index.html). It keeps the choices in `localStorage`, so they hold on each page
+of the site. Plain only removes. To go back to style, the page reloads. With script off,
+the switches stay hidden.
+
+### 8. JavaScript when it earns its place
 
 - Try native behaviour first: `<details>`, `<dialog>` + `commandfor`, `popover`, form
   validation, `<details name>` accordions, `hidden="until-found"`.
@@ -133,16 +154,16 @@ printed, read aloud, and with images off. A person can read its source and under
 - ES modules are good. A build step and a framework are usually not necessary. Try to keep
   the page useful with script off.
 
-### 8. Weight
+### 9. Weight
 
 A page that fits in the first network round trip feels instant. That is about **14 KB** of
 HTML. It is a target, not a limit.
 
-### 9. Write plainly
+### 10. Write plainly
 
 Short declarative sentences. Say what something is and what it does. Avoid marketing words and marketing elements. Always ruthlessly start by using ASD-STE100 Simplified Technical English as first draft.
 
-### 10. Validate, knowingly
+### 11. Validate, knowingly
 
 The W3C validator flags obsolete features as errors. We accept those errors when the feature
 is on the living list, and we fix the others. Ideally no errors if it can be done.
@@ -151,6 +172,7 @@ is on the living list, and we fix the others. Ideally no errors if it can be don
 
 ```
 index.html             the root page: start here
+view.js                the light / dark and style / plain switches
 MANIFESTO.md           the principles, in one list
 README.md              this file: the why and the guide
 docs/vocabulary.md     the reference: every zero-CSS styling tool, tested, with support notes

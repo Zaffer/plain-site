@@ -7,10 +7,19 @@
 <meta name="description" content="A house style for websites with no CSS at all: plain HTML, browser defaults, and the presentational attributes browsers still render.">
 <link rel="icon" href="data:,">
 <meta name="color-scheme" content="light dark">
+<script src="view.js"></script>
 </head>
 <body>
 
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td></td><td width="720">
+
+<form id="switches" aria-label="View" hidden><p align="right"><small>
+<label><input type="radio" name="scheme" value="light"> ☀ light</label>
+<label><input type="radio" name="scheme" value="dark"> ☾ dark</label>
+・
+<label><input type="radio" name="view" value="style"> ❡ style</label>
+<label title="No styling at all: the raw page, easy for a person or an agent to read"><input type="radio" name="view" value="plain"> ¶ plain</label>
+</small></p></form>
 
 <center>
 <h1>plain-site</h1>
@@ -105,7 +114,7 @@ doesn't need it. Everything else here is a suggestion.</p>
 
 <hr noshade size="1">
 
-<p><small>Last updated 2026-11-20 ・ ▲ <a href="#">top</a></small></p>
+<p><small>Last updated 2026-12-12 ・ ▲ <a href="#">top</a></small></p>
 
 </td><td></td></tr></table>
 
